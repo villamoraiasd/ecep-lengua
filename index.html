@@ -43,7 +43,7 @@ button{cursor:pointer}
 .nav a.on{background:#fff;color:var(--cov);opacity:1}
 .inst{margin-left:6px;background:var(--gold);color:#241805;border:0;border-radius:9px;padding:8px 13px;font-size:15px;font-weight:800;white-space:nowrap}
 .inst[hidden]{display:none}
-@media(max-width:700px){.inst{margin-left:auto}}
+@media(max-width:700px){.inst{margin-left:auto;flex:none}.top.can-inst .brand small{display:none}.brand{min-width:0;overflow:hidden}}
 .modal #mb{white-space:pre-line}
 .wrap{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,40px) max(4vw,16px)}
 .view{display:none}.view.on{display:block}
@@ -278,7 +278,7 @@ let BIP=null;
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const canInstall=()=>!standalone()&&window.self===window.top&&location.protocol==='https:';
-function instBtn(){$('#inst').hidden=!canInstall()}
+function instBtn(){const c=canInstall();$('#inst').hidden=!c;document.querySelector('.top').classList.toggle('can-inst',c)}
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();BIP=e;instBtn()});
 addEventListener('appinstalled',()=>{BIP=null;instBtn();toast('App instalada. Búscala en tu pantalla de inicio.',4000)});
 $('#inst').onclick=async()=>{
