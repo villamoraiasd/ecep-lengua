@@ -1,0 +1,16 @@
+{
+  "name": "Estante ECEP Lengua y Literatura",
+  "short_name": "ECEP Lengua",
+  "description": "Pruebas oficiales ECEP Lengua y Literatura Educación Media, práctica por subtema, lecciones y simulacros.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#1f4a3a",
+  "theme_color": "#1f4a3a",
+  "lang": "es",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
